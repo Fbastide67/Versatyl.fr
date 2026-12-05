@@ -31,7 +31,7 @@ jobs:
           mkdir -p _site
           rsync -a \
             --exclude='.git' --exclude='.github' --exclude='_site' \
-            --exclude='*.md' --exclude='shopping/apps-script' \
+            --exclude='*.md' --exclude='/shopping/apps-script' \
             ./ _site/
           echo "Fichiers qui seront en ligne :"
           find _site -type f | sort
