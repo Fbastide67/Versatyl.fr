@@ -77,7 +77,7 @@ Dans Apps Script : **⚙️ Paramètres du projet → Propriétés du script →
 > Si tu modifies le script plus tard : **Déployer → Gérer les déploiements → ✏️ → Version : Nouvelle version**, sinon l'ancienne version continue de tourner.
 
 ### 6. Mettre la page en ligne (versatyl.fr)
-Le site public est hébergé chez **OVH** : la boutique est sur **https://versatyl.fr/shopping/** et `https://versatyl.fr` y renvoie.
+Le site public est hébergé chez **OVH** : la boutique est sur **https://versatyl.fr/shopping/**, sous-site du site vitrine (dossier `shopping/` du dépôt Versatyl.fr).
 Le dépôt GitHub `versatyl-boutique` est la copie de travail : **modifier un fichier sur GitHub ne change pas le site public.**
 
 **Publier une modification :**
@@ -85,7 +85,7 @@ Le dépôt GitHub `versatyl-boutique` est la copie de travail : **modifier un fi
 2. Onglet **Actions** du dépôt → **Publier sur versatyl.fr** (à gauche) → bouton **Run workflow** → **Run workflow**.
 3. Au bout d'une minute environ, une coche verte ✅ apparaît : le site est à jour (vide le cache ou recharge la page si tu vois encore l'ancienne version).
 
-Ce qui est envoyé : le dossier `ovh/` devient la racine de `versatyl.fr`, tout le reste (sauf `apps-script/` et les `.md`) va dans `versatyl.fr/shopping/`.
+Ce qui est envoyé : tout le dépôt Versatyl.fr à la racine de `versatyl.fr` ; le dossier `shopping/` (sauf `apps-script/` et les `.md`) devient `versatyl.fr/shopping/`.
 
 **Mot de passe FTP (à faire une seule fois)** — l'envoi se fait en SFTP vers l'hébergement OVH `versatv` (serveur et login sont déjà dans `.github/workflows/publier-ovh.yml`). Il ne manque que le mot de passe : dans le dépôt, **Settings → Secrets and variables → Actions → New repository secret**, nom `OVH_FTP_PASSWORD`, valeur = le mot de passe FTP reçu par mail d'OVH (ou changé dans OVH : Hébergements → versatyl.fr → FTP-SSH → … → Modifier le mot de passe).
 

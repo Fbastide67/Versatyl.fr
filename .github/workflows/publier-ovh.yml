@@ -1,8 +1,9 @@
 # Publie le site vitrine sur versatyl.fr (hébergement OVH).
 # Ne se lance JAMAIS tout seul : onglet « Actions » → « Publier sur versatyl.fr » → « Run workflow ».
 #
-# Envoie le contenu de ce dépôt à la racine de www/ SANS toucher au dossier www/shopping/
-# (la boutique, publiée depuis le dépôt versatyl-boutique).
+# Envoie tout le site à la racine de www/, boutique comprise :
+#   versatyl.fr/            ← ce dépôt
+#   versatyl.fr/shopping/   ← le dossier shopping/ (sauf shopping/apps-script et les .md)
 #
 # Secret à renseigner dans Settings → Secrets and variables → Actions : OVH_FTP_PASSWORD.
 name: Publier sur versatyl.fr
@@ -30,7 +31,7 @@ jobs:
           mkdir -p _site
           rsync -a \
             --exclude='.git' --exclude='.github' --exclude='_site' \
-            --exclude='*.md' \
+            --exclude='*.md' --exclude='shopping/apps-script' \
             ./ _site/
           echo "Fichiers qui seront en ligne :"
           find _site -type f | sort
@@ -48,5 +49,5 @@ jobs:
             set sftp:auto-confirm yes;
             set net:max-retries 2;
             open -u $OVH_LOGIN --env-password sftp://$OVH_SERVEUR;
-            mirror --reverse --delete --verbose --parallel=4 --exclude-glob shopping/ _site/ www/;
+            mirror --reverse --delete --verbose --parallel=4 _site/ www/;
           "

@@ -3,9 +3,9 @@
    Modifie seulement ce fichier pour changer les liens.
    ========================================================== */
 window.VERSATYL_CONFIG = {
-  // Lien de la boutique de vêtements (page GitHub). Tous les boutons
+  // Lien de la boutique de vêtements (sous-site /shopping/ de ce dépôt). Tous les boutons
   // "Boutique" / "Collection" du site pointent ici.
-  shopUrl: "https://versatyl.fr/shopping",
+  shopUrl: "/shopping/",
 
   instagram: "https://www.instagram.com/versatyl_marseille/",
   tiktok: "https://www.tiktok.com/@versatyl_marseille",

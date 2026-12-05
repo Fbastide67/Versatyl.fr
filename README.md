@@ -5,8 +5,12 @@ Site vitrine du collectif techno Versatyl (Marseille). Site statique : HTML, CSS
 ## Mettre en ligne
 
 La publication sur versatyl.fr (OVH) est manuelle : onglet **Actions** → **Publier sur versatyl.fr** → **Run workflow**.
-Le workflow envoie ce dépôt à la racine de `www/` sans toucher à `www/shopping/` (la boutique, publiée depuis `versatyl-boutique`).
+Le workflow envoie tout le site à la racine de `www/`, boutique comprise (`shopping/` → `versatyl.fr/shopping/`, sans `shopping/apps-script` ni les `.md`).
 Il faut le secret `OVH_FTP_PASSWORD` dans *Settings → Secrets and variables → Actions*.
+
+## Boutique
+
+La boutique (précommande Stripe + Google Sheets + QR code) est dans `shopping/`, publiée sur https://versatyl.fr/shopping/. Elle vient de l'ancien dépôt `versatyl-boutique`, fusionné ici avec son historique. Mode d'emploi : `shopping/GUIDE.md`. Elle n'est pas concernée par la page « site en construction ».
 
 ## Modifier
 
