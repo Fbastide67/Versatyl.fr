@@ -17,9 +17,9 @@ window.BOUTIQUE = {
     "Texte de présentation à remplacer : l'histoire du design, pourquoi ce t-shirt, " +
     "ce qui le rend unique. Deux ou trois phrases suffisent.",
   details: [
-    ['Matière', '100 % coton bio, 180 g/m² (à confirmer)'],
+    ['Matière', '100 % coton bio, 155 g/m²'],
     ['Coupe', 'Oversize unisexe (à confirmer)'],
-    ['Impression', 'Sérigraphie devant et dos (à confirmer)'],
+    ['Impression', 'Broderie à l’avant, flocage DTF à l’arrière'],
     ['Entretien', 'Lavage 30 °C à l’envers, pas de sèche-linge'],
   ],
   retrait:
