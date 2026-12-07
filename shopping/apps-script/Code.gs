@@ -17,10 +17,13 @@
 var PRODUIT = {
   boutique: 'Versatyl',
   nom: 'T-shirt Soirée 2026',
-  prixCentimes: 2500,                 // 25,00 €
+  prixCentimes: 3200,                 // 32,00 €
+  // Tarif du produit « T-shirt Versatyl » dans le catalogue Stripe (mode réel).
+  // Avec une clé sk_live_ le paiement utilise ce tarif ; avec une clé sk_test_ il utilise prixCentimes.
+  stripeTarif: 'price_1Ujxa8Bi0oaJNC7lCyYggRuX',
   tailles: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
   maxParTaille: 10,
-  finPrecommande: '2026-11-30T23:59:00+01:00',
+  finPrecommande: '2026-12-12T23:59:00+01:00',
   retrait: 'À récupérer à la soirée du samedi 13 décembre 2026, sur présentation de ce QR code.',
   contact: 'versatyl.marseille@gmail.com',
 };
@@ -85,6 +88,12 @@ function creerPaiement_(items) {
   });
   if (total > 30) throw new Error('Maximum 30 t-shirts par commande');
 
+  // En mode réel : une seule ligne avec le tarif du catalogue Stripe (ventes suivies par produit),
+  // les tailles sont rappelées sous le bouton de paiement et gardées dans les métadonnées.
+  var modeReel = /^sk_live_/.test(prop_('STRIPE_SECRET_KEY')) || /^rk_live_/.test(prop_('STRIPE_SECRET_KEY'));
+  if (modeReel && PRODUIT.stripeTarif) lignes = [{ price: PRODUIT.stripeTarif, quantity: total }];
+  var tailles = items.map(function (it) { return 'Taille ' + it.size + ' ×' + Math.floor(Number(it.qty)); }).join(', ');
+
   var site = prop_('SITE_URL');
   var session = stripe_('post', '/v1/checkout/sessions', {
     mode: 'payment',
@@ -95,7 +104,7 @@ function creerPaiement_(items) {
     success_url: site + 'merci.html?session_id={CHECKOUT_SESSION_ID}',
     cancel_url: site + '?annule=1',
     metadata: { source: SOURCE, articles: resume.join(',') },
-    custom_text: { submit: { message: 'Précommande. ' + PRODUIT.retrait } },
+    custom_text: { submit: { message: tailles + '. Précommande. ' + PRODUIT.retrait } },
   });
   return { ok: true, url: session.url };
 }

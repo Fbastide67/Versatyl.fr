@@ -7,10 +7,10 @@
 window.BOUTIQUE = {
   marque: 'Versatyl',
   produit: 'T-shirt Soirée 2026',
-  prix: 25,                       // en euros
+  prix: 32,                       // en euros (même valeur que le tarif Stripe)
   tailles: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
   maxParTaille: 10,               // quantité max par taille et par commande
-  finPrecommande: '2026-11-30T23:59:00+01:00',
+  finPrecommande: '2026-12-12T23:59:00+01:00',
 
   accroche: 'Édition limitée, produite uniquement à partir des précommandes.',
   description:

@@ -10,7 +10,7 @@ Il faut le secret `OVH_FTP_PASSWORD` dans *Settings → Secrets and variables �
 
 ## Boutique
 
-La boutique (précommande Stripe + Google Sheets + QR code) est dans `shopping/`, publiée sur https://versatyl.fr/shopping/. Elle vient de l'ancien dépôt `versatyl-boutique`, fusionné ici avec son historique. Mode d'emploi : `shopping/GUIDE.md`. Elle n'est pas concernée par la page « site en construction ».
+La boutique (précommande Stripe + Google Sheets + QR code) est dans `shopping/`, publiée sur https://versatyl.fr/shopping/. Elle vient de l'ancien dépôt `versatyl-boutique` (supprimé), fusionné ici avec son historique. Mode d'emploi : `shopping/GUIDE.md`. Elle n'est pas concernée par la page « site en construction ».
 
 ## Modifier
 

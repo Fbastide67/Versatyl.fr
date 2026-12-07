@@ -3,7 +3,7 @@
 ## Comment ça marche
 
 ```
-Instagram ──▶ page boutique (GitHub Pages)
+Instagram ──▶ page boutique (versatyl.fr/shopping, OVH)
                 │  le client choisit taille + quantité
                 ▼
           script Google ──▶ page de paiement Stripe (carte, Apple Pay, Google Pay, codes promo)
@@ -30,9 +30,9 @@ Tant que `API_URL` est vide dans `config.js`, le site est en **mode démo** : on
 
 | Poste | Prix |
 |---|---|
-| Hébergement de la page (GitHub Pages) | **0 €** |
+| Hébergement de la page (OVH, avec versatyl.fr) | **déjà payé** |
 | Google Sheets + script + envoi des e-mails | **0 €** (limite Gmail gratuite : ~100 e-mails/jour) |
-| Stripe (paiement) | **0 € d'abonnement**, commission par vente : ~1,5 % + 0,25 € (carte européenne) → **≈ 0,63 € sur un t-shirt à 25 €** |
+| Stripe (paiement) | **0 € d'abonnement**, commission par vente : ~1,5 % + 0,25 € (carte européenne) → **≈ 0,73 € sur un t-shirt à 32 €** |
 | Nom de domaine perso (facultatif, ex. `boutique-versatyl.fr`) | ~10 €/an |
 
 Pas de frais fixes : tu ne paies que la commission Stripe sur ce que tu vends.
@@ -78,7 +78,7 @@ Dans Apps Script : **⚙️ Paramètres du projet → Propriétés du script →
 
 ### 6. Mettre la page en ligne (versatyl.fr)
 Le site public est hébergé chez **OVH** : la boutique est sur **https://versatyl.fr/shopping/**, sous-site du site vitrine (dossier `shopping/` du dépôt Versatyl.fr).
-Le dépôt GitHub `versatyl-boutique` est la copie de travail : **modifier un fichier sur GitHub ne change pas le site public.**
+Le dépôt GitHub `Versatyl.fr` est la copie de travail : **modifier un fichier sur GitHub ne change pas le site public.**
 
 **Publier une modification :**
 1. Fais (ou fais faire) la modif dans le dépôt GitHub.
@@ -90,6 +90,11 @@ Ce qui est envoyé : tout le dépôt Versatyl.fr à la racine de `versatyl.fr` ;
 **Mot de passe FTP (à faire une seule fois)** — l'envoi se fait en SFTP vers l'hébergement OVH `versatv` (serveur et login sont déjà dans `.github/workflows/publier-ovh.yml`). Il ne manque que le mot de passe : dans le dépôt, **Settings → Secrets and variables → Actions → New repository secret**, nom `OVH_FTP_PASSWORD`, valeur = le mot de passe FTP reçu par mail d'OVH (ou changé dans OVH : Hébergements → versatyl.fr → FTP-SSH → … → Modifier le mot de passe).
 
 `SITE_URL` (étape 3) doit valoir `https://versatyl.fr/shopping/`.
+
+### Produit dans Stripe
+Le t-shirt existe dans le catalogue Stripe (mode réel) : **T-shirt Versatyl, 32,00 €**, tarif `price_1Ujxa8Bi0oaJNC7lCyYggRuX`.
+Avec une clé `sk_live_...`, le script facture ce tarif (les ventes apparaissent sur la fiche produit) ; avec une clé `sk_test_...`, il utilise `prixCentimes`.
+Pour changer le prix : crée un nouveau tarif sur la fiche produit Stripe, puis mets son identifiant dans `stripeTarif` et le prix dans `prixCentimes` (Code.gs) et `prix` (config.js).
 
 ### 7. Créer les codes promo
 Dans Stripe : **Catalogue de produits → Coupons → Créer un coupon** (ex. −20 % ou −5 €), puis dans le coupon **Ajouter un code promotionnel** (ex. `SOIREE20`).
